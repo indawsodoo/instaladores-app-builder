@@ -114,7 +114,7 @@ jobs:
             -T /usr/bin/codesign -T /usr/bin/security -T /usr/bin/productbuild
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KPW" "$KEYCHAIN" >/dev/null
           # El cert en DER, para que asc.py encuentre su id en App Store Connect y cree el perfil
-          openssl pkcs12 -in "$P12" -clcerts -nokeys -passin pass:"$P12_PASSWORD" -out "$RUNNER_TEMP/dist.pem"
+          openssl pkcs12 -legacy -in "$P12" -clcerts -nokeys -passin pass:"$P12_PASSWORD" -out "$RUNNER_TEMP/dist.pem"
           openssl x509 -in "$RUNNER_TEMP/dist.pem" -outform der -out "$RUNNER_TEMP/dist.der"
           rm -f "$P12"
 
