@@ -77,7 +77,7 @@ jobs:
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
 
       - name: Dependencias Python para la API de ASC
-        run: pip3 install --quiet "pyjwt[crypto]"
+        run: pip3 install --quiet --break-system-packages "pyjwt[crypto]"
 
       - name: Restaurar .env
         env:
