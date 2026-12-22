@@ -172,7 +172,6 @@ jobs:
             <dict><key>${BUNDLE_ID}</key><string>${PROFILE_NAME}</string></dict>
             <key>manageAppVersionAndBuildNumber</key><false/>
             <key>uploadSymbols</key><true/>
-            <key>testFlightInternalTestingOnly</key><true/>
           </dict>
           </plist>
           EOF
